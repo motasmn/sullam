@@ -368,7 +368,7 @@ async function askGem(silent){const box=silent?document.createElement("div"):doc
         /quota|exhausted|429|rate/i.test(m)||r.status===429?"خلصت الحصة المجانية لهلأ. جرّب بعد شوي.":
         /permission|denied|403/i.test(m)||r.status===403?"المفتاح ما إله صلاحية. اعمل مفتاح جديد من AI Studio (Create API key in new project).":"صار خطأ.")+"\n\nتفاصيل للـ Claude: "+m}
     else S.gans={t,d:today()};save();box.innerHTML=`<h2>🤖 خطة Gemini</h2><div style="white-space:pre-wrap">${esc(t)}</div><button class="btn" id="qclose">تمام</button>`}
-  catch(e){S.gerr=e.message;save();box.innerHTML=`<p>ما قدرت أوصل لـ Gemini (تأكد من النت): ${esc(e.message)}</p><button class="btn" id="qclose">تمام</button>`}}
+  catch(e){S.gerr=e.message;save();box.innerHTML=`<p>❌ المتصفح ما قدر يوصل لسيرفر Gemini (${esc(e.message)}).</p><p>جرّب بالترتيب: 1) Ctrl+F5 وارجع جرّب. 2) إذا في مانع إعلانات (AdBlock/uBlock) أو VPN، وقّفه لهالموقع. 3) جرّب من Chrome عادي مش وضع التصفح الخفي. 4) جرّب على نت ثاني (هوتسبوت التلفون).</p><button class="btn" id="qclose">تمام</button>`}}
 
 // ---------- 🧑‍🏫 فيديو اللوح (صوت + كتابة) ----------
 let bdA=null,bdR=0;
