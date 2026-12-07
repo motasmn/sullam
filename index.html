@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سُلّم — طريقي للتوجيهي</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262a33;--tx:#e8e6e1;--mut:#8b8f98;--acc:#f5a524}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Segoe UI",Tahoma,sans-serif}
+header{display:flex;gap:4px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+header b{margin-left:auto;font-size:17px}
+nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{color:var(--tx);background:var(--card)}
+nav .badge{background:#ef4444;color:#fff;border-radius:10px;padding:0 6px;font-size:11px;margin-right:4px}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut);font-size:13px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%}
+h2{font-size:16px;margin:22px 0 10px}
+.unit{margin:10px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.uh{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#1c2028;flex-wrap:wrap}
+.les{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.les.lock{opacity:.45}
+.les .n{flex:1;min-width:180px}
+.lv{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px}
+.pill{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;cursor:pointer;background:none;color:var(--tx);min-width:66px;font-family:inherit}
+.s1{border-color:#a16207;color:#fbbf24}.s2{border-color:#15803d;color:#4ade80}.s3{border-color:#0e7490;color:#22d3ee;background:#0e749022}
+a{color:#7dd3fc;text-decoration:none;font-size:13px}
+.btn{background:var(--acc);color:#111;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:600}
+.btn:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+.ghost{background:none;color:var(--tx);border:1px solid var(--line)}
+textarea{width:100%;background:#0b0d11;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;min-height:70px}
+input{background:#0b0d11;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;width:80px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.task{display:flex;gap:8px;align-items:center;padding:6px 0}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.warn{color:#f87171}.ok{color:#4ade80}
+.sum{width:100%;background:#0b0d11;border:1px solid var(--line);border-radius:8px;padding:6px 10px}.sum li{margin:5px 0}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#modal>.card{max-width:640px;width:100%;max-height:92vh;overflow:auto}
+#pw{background:#000;border-radius:10px;overflow:hidden;margin:10px 0}#pv{position:relative;padding-top:56.25%}#ytp,#pv iframe,#pshield{position:absolute;inset:0;width:100%;height:100%}
+#pshield{cursor:pointer;display:flex;align-items:center;justify-content:center}#pshield.dim{background:#000e}#pbig{font-size:22px;display:flex;flex-direction:column;gap:12px;align-items:center;pointer-events:none}#pbig .btn{pointer-events:auto}
+.pc{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#111;direction:ltr}.pc .pill{min-width:0}.pc input[type=range]{flex:1}.pc select{background:#222;color:#eee;border:1px solid #333;border-radius:6px}
+.bw{background:#111;border-radius:10px;overflow:hidden;margin:8px 0}.bb{position:relative;aspect-ratio:16/9;background:#fbfbf6;background-image:linear-gradient(#0000 96%,#e8ecf3 96%);background-size:100% 2.2em;color:#1b2b63;padding:3% 5%;font:600 clamp(13px,2.3vw,28px)/1.55 "Segoe UI",Tahoma,sans-serif;overflow:hidden}
+.bb .ln{unicode-bidi:plaintext;min-height:1.55em;white-space:pre-wrap}.bb .ln.h{font-size:1.25em;color:#0d1640;border-bottom:3px solid #f2a541;display:inline-block;margin-bottom:.3em}.bb .ln.r{color:#c62828}.bb .pen{display:inline-block;margin-inline-start:2px;animation:pn .5s infinite alternate}@keyframes pn{to{transform:translateY(-4px) rotate(-8deg)}}
+.bb .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fbfbf6e8;font-size:1.2em}.bb.wipe .ln{transition:opacity .35s;opacity:0}
+.bctl{display:flex;gap:6px;align-items:center;padding:6px 8px;color:#ddd;font-size:13px}.bctl button{background:#2a2a2a;color:#fff;border:0;border-radius:6px;padding:5px 10px;cursor:pointer}.bctl .sp{flex:1}
+.bw:fullscreen{display:flex;flex-direction:column}.bw:fullscreen .bb{aspect-ratio:auto;flex:1;font-size:3vw}
+#pw:fullscreen{display:flex;flex-direction:column;border-radius:0}#pw:fullscreen #pv{flex:1;padding-top:0}
+.vl{display:flex;flex-direction:column;gap:3px;width:100%;margin:6px 0}.vi{display:flex;gap:8px;align-items:center;text-align:right;background:#ffffff08;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--tx);cursor:pointer;font:inherit;font-size:13px}.vi *{pointer-events:none}.vi span{flex:1}.vi i{color:var(--acc);font-style:normal;font-size:12px}.vi.ok{opacity:.6}.vi.cur{border-color:var(--acc)}.vi b{color:var(--acc)}
+.opt{display:block;width:100%;text-align:right;margin:5px 0;background:#0b0d11;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;font:inherit}
+.opt.good{border-color:#22c55e;background:#22c55e18}.opt.bad{border-color:#ef4444;background:#ef444418}
+@media print{header,.noprint{display:none!important}body{background:#fff;color:#000}.card,.sum{background:#fff;border-color:#ccc}.warn{color:#b91c1c}}
+.mis{border:1px solid #7f1d1d;border-radius:10px;padding:10px;margin:8px 0;background:#1a1214}
+</style>
+</head>
+<body>
+<header><b>سُلّم ✦ طريقي للتوجيهي</b><nav id="nav"></nav></header>
+<main id="app"></main>
+<div id="modal"><div class="card" id="mbox"></div></div>
+<script src="data.js"></script>
+<script src="summaries.js"></script>
+<script src="questions.js"></script>
+<script src="questions2.js"></script>
+<script src="mukathaf.js"></script>
+<script src="titles.js"></script>
+<script src="wizari.js"></script>
+<script src="priority.js"></script>
+<script src="صوت/list.js"></script>
+<script src="لوح.js"></script>
+<script>
+const KEY="tawjihi-v1";
+const ST=["لم أبدأ","بدأت","خلصت","راجعت"], W=[0,.35,.8,1], PASS=.66; // نسبة النجاح (2 من 3)
+let S=JSON.parse(localStorage.getItem(KEY)||"null");
+if(!S){S={st:{chu1l1:1},notes:{},sess:{},quiz:{},prio:{},hb:CONFIG.hoursBefore,ha:CONFIG.hoursAfter};
+  SUBJECTS.forEach(s=>{if(s.sessionsSeed)S.sess[s.id]=s.sessionsSeed});}
+if((S.cfgV||0)<2){S.hb=CONFIG.hoursBefore;S.ha=CONFIG.hoursAfter;S.cfgV=2}
+S.lq??={}; S.mist??={}; S.full??={};
+const save=()=>{(S.act??={})[new Date().toLocaleDateString("en-CA")]=1;localStorage.setItem(KEY,JSON.stringify(S))};
+S.fast??={};S.wv??={};
+if(typeof SEED!=="undefined"&&(S.seedV||0)<SEED.v){if(SEED.force){Object.assign(S.st,SEED.force.st||{});(SEED.force.watched||[]).forEach(i=>S.wv[i]={n:1,b:"1",t:0});Object.assign(S.fast,SEED.force.fast||{})}Object.assign(S.fast,SEED.fast||{});for(const k in SEED.st)if((S.st[k]||0)<SEED.st[k])S.st[k]=SEED.st[k];Object.assign(S.sess,SEED.sess||{});S.seedV=SEED.v;save()}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ltr=t=>t.replace(/(\s*)([^؀-ۿ«»،:]+?)(\s*)(?=[؀-ۿ«»،:]|$)/g,(m,a,b,c)=>/[A-Za-z0-9=′√π|∈⇒←]/.test(b)?`${a}<bdi dir="ltr">${b}</bdi>${c}`:m);
+const fmt=t=>ltr(esc(t));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const day0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const TODAY=day0(new Date());
+const dLeft=s=>Math.round((day0(s.exam+"T00:00")-TODAY)/864e5);
+const lessons=s=>s.units.flatMap(u=>u.lessons.map(l=>({...l,u,s})));
+const LES={};SUBJECTS.forEach(s=>lessons(s).forEach((l,i)=>LES[l.id]={...l,lv:i+1,prev:i?lessons(s)[i-1].id:null}));
+const w=id=>W[S.st[id]||0];
+const pct=arr=>{const t=arr.reduce((a,l)=>a+l.hours,0);return t?Math.round(arr.reduce((a,l)=>a+l.hours*w(l.id),0)/t*100):0};
+const prio=s=>S.prio[s.id]??s.priority;
+const bookOf=(s,u)=>BOOKS+(u.book||s.book);
+// ---------- الفيديو جوّا التطبيق + حساب المشاهدة ----------
+S.vid??={}; S.wv??={}; S.wt??={};
+const isOld=lid=>{const s=LES[lid].s;if(!s.startFrom)return false;const a=lessons(s).map(x=>x.id);return a.indexOf(lid)<a.indexOf(s.startFrom)};
+const wrapOld=(lid,h)=>isOld(lid)?`<details class="old"><summary class="mut" style="cursor:pointer;padding:6px 0">✓ م${LES[lid].lv} ${LES[lid].name} — خلصته قبل (افتح للرجوع)</summary>${h}</details>`:LES[lid].s.startFrom===lid?`<p class="warn" style="margin:6px 0">📍 من هون بلّشنا — اللي قبل مطوي للرجوع</p>${h}`:h;
+const FST=typeof FAST!=="undefined"?FAST:{};
+SUBJECTS.forEach(s=>s.units.forEach(u=>{const f=FST[u.id];if(f)LES[u.id+"F"]={id:u.id+"F",name:"مكثف الطوارئ — "+u.name.split(":")[0],lv:"⚡",yt:f.yt.map(i=>"https://youtu.be/"+i),s,u,page:u.reviewPage,prev:null,fast:u}}));
+const H0=l=>{const L=LES[l.id],f=FST[L.u.id];if(!f||!S.fast[L.s.id])return l.hours;const t=L.u.lessons.reduce((a,x)=>a+x.hours,0);return +(l.hours*f.h/t).toFixed(2)};
+S.crunch??=true; S.ck??={};
+const IMPv=id=>(typeof IMP!=="undefined"&&IMP[id])||2, SKIPv=id=>S.crunch&&typeof SUMONLY!=="undefined"&&SUMONLY[id];
+const H=l=>{let h=H0(l);if(S.crunch){const i=IMPv(l.id);h=i===1?Math.min(h,.5):i===2?h*.7:h}return +h.toFixed(2)};
+const impB=id=>!S.crunch?"":IMPv(id)===3?'<span class="lv" style="background:#e5484d33;color:#ff8a8a">🔥 أساسي</span>':IMPv(id)===1?'<span class="lv">📄 ملخص بس</span>':"";
+const vidsOf=lid=>[...(LES[lid].yt||[]),...(S.vid[lid]||[])];
+const vidId=u=>(String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||[])[1];
+const BK=5; // كل خانة = 5 ثواني من الفيديو
+const wPct=id=>{const w=S.wv[id];return w&&w.n?Math.min(100,Math.round(w.b.split("").filter(c=>c==="1").length/w.n*100)):0};
+const lesWatched=lid=>{const v=vidsOf(lid).map(vidId).filter(Boolean);v=v.filter(id=>!SKIPv(id));return v.length&&v.every(id=>wPct(id)>=90)};
+const today=()=>new Date().toLocaleDateString("en-CA");
+const tOf=(x,j)=>(typeof TITLES!=="undefined"&&TITLES[vidId(x)])||("حصة "+(j+1));
+const vidA=(L,txt="▶ الفيديو")=>vidsOf(L.id).length?`<a href="#" data-play="${L.id}|${Math.max(0,vidsOf(L.id).findIndex(x=>wPct(vidId(x))<90))}">${txt}</a>`:"";
+const vlist=(lid,cur=-1)=>vidsOf(lid).map((x,i)=>{const p=wPct(vidId(x));return `<button class="vi${p>=90?" ok":""}${i===cur?" cur":""}" data-play="${lid}|${i}"><b>${i===cur?"⏵":p>=90?"✓":"▶"}</b><span>${esc(tOf(x,i))}</span>${SKIPv(vidId(x))?`<i>📄 ادرس الملخص بدلها</i>`:p&&p<90?`<i>${p}%</i>`:""}</button>`}).join("");
+const bdBtn=id=>typeof BOARD!=="undefined"&&BOARD[id]?`<button class="pill ${S.bdw?.[id]?"s2":""}" data-bd="${id}">🧑‍🏫 شرح على اللوح ${S.bdw?.[id]?"✓":""}</button>`:"";
+const yt=l=>{const v=vidsOf(l.id),d=v.filter(x=>wPct(vidId(x))>=90).length;return bdBtn(l.id)+(v.length?`<button class="pill ${d===v.length?"s2":d?"s1":""}" data-vl="${l.id}">🎬 الحصص ${d}/${v.length}</button><div class="vl" id="vl_${l.id}" style="display:none">${vlist(l.id)}</div>`:"")};
+// ترتيب الحصص عند الأستاذ: الجاية = أول حصة مش محضورة بدرس مش مخلّص
+const seq=s=>lessons(s).flatMap(l=>vidsOf(l.id).map((x,i)=>({lid:l.id,i,id:vidId(x)})));
+const nextUp=s=>seq(s).find(v=>(S.st[v.lid]||0)<2&&wPct(v.id)<90&&!SKIPv(v.id)&&!(S.crunch&&IMPv(v.lid)===1));
+const wCount=s=>seq(s).filter(v=>wPct(v.id)>=90).length;
+const afterV=(lid,i)=>{const L=LES[lid];if(L.fast)return i+1<vidsOf(lid).length?{lid,i:i+1}:null;const q=seq(L.s),k=q.findIndex(v=>v.lid===lid&&v.i===i);return q[k+1]||null};
+S.speed??=1.5;
+let ytP=null,ytT=null;
+const loadYT=()=>window.YT&&YT.Player?Promise.resolve():new Promise(r=>{window.onYouTubeIframeAPIReady=r;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s)});
+const fmtT=x=>{x=Math.floor(x||0);const h=x/3600|0,m=(x%3600)/60|0,s=x%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+function shield(st){const sh=document.getElementById("pshield");if(!sh)return;const nx=sh.dataset.next;
+  sh.className=st===1?"":"dim";document.getElementById("pbig").innerHTML=st===0?`✓ خلصت الحصة${nx?`<button class="btn" data-play="${nx}">التالية ▶</button>`:""}`:st===1?"":"▶";
+  const b=document.getElementById("ppb");if(b)b.textContent=st===1?"⏸":"▶"}
+async function play(lid,i){
+  const L=LES[lid],list=vidsOf(lid),id=vidId(list[i]),box=document.getElementById("mbox");
+  if(!id)return;
+  clearInterval(ytT);ytP?.destroy?.();ytP=null;box.style.maxWidth="1000px";
+  const nx=afterV(lid,i),nxs=nx?`${nx.lid}|${nx.i}`:"";
+  box.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1;font-size:16px">${esc(tOf(list[i],i))}<div class="mut" style="font-weight:400;font-size:12px">${L.s.name} · م${L.lv} ${esc(L.name)}${L.s.teacher?" · أ. "+L.s.teacher:""}</div></h2><span class="mut" id="vstat">حضرت ${wPct(id)}%</span><button class="pill" id="qclose">✕</button></div>
+  ${location.protocol==="file:"?'<p class="warn">⚠ الفيديو ما بيشتغل لما تفتح التطبيق بدبل كليك — افتحه من «شغّل التطبيق.bat».</p>':""}
+  <div id="pw"><div id="pv"><div id="ytp"></div><div id="pshield" class="dim" data-pp="1" data-next="${nxs}"><div id="pbig">⏳</div></div></div>
+  <div class="pc"><button class="pill" data-sk="-10">⏪10</button><button class="pill" id="ppb" data-pp="1">▶</button><button class="pill" data-sk="10">10⏩</button>
+  <input type="range" id="pseek" min="0" max="1000" value="0"><span class="mut" id="ptime">0:00</span>
+  <select id="pspd">${[1,1.25,1.5,1.75,2].map(x=>`<option${x==S.speed?" selected":""}>${x}</option>`).join("")}</select><span class="mut">x</span><button class="pill" data-fs="1">⛶</button></div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${nx?`<button class="btn" data-play="${nxs}">التالية: ${esc(tOf(vidsOf(nx.lid)[nx.i],nx.i)).slice(0,50)} ◀</button>`:""}<button class="pill" data-sx="1">📄 ملخص الدرس</button>
+  <div class="sum" style="display:none;width:100%">${sumHTML(L.fast?L.fast.lessons[0].id:lid)}</div></div>
+  <details${list.length>1?" open":""}><summary class="mut" style="cursor:pointer">حصص هالدرس (${list.length})</summary><div class="vl">${vlist(lid,i)}</div></details>
+  <p class="mut">بينحسب بس الوقت اللي الفيديو شغّال فيه فعلاً. 90% ⇐ ✓. مسافة = تشغيل/إيقاف، الأسهم = 10 ثواني.</p>`;
+  document.getElementById("modal").style.display="flex";
+  await loadYT(); S.wv[id]??={n:0,b:"",t:0};
+  ytP=new YT.Player("ytp",{videoId:id,width:"100%",height:"100%",host:"https://www.youtube-nocookie.com",
+    playerVars:{controls:0,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,playsinline:1,cc_load_policy:0,hl:"ar",cc_lang_pref:"ar",start:wPct(id)>=90?0:S.wv[id].t|0},
+    events:{onReady:e=>{e.target.setPlaybackRate(+S.speed);shield(-1)},onStateChange:e=>{shield(e.data);if(e.data===1){try{e.target.unloadModule("captions");e.target.unloadModule("cc")}catch{}}}}});
+  let done="";ytT=setInterval(()=>{if(!ytP?.getPlayerState)return;const st=ytP.getPlayerState(),d=ytP.getDuration(),t=ytP.getCurrentTime();
+    const sk=document.getElementById("pseek");if(sk&&d&&document.activeElement!==sk)sk.value=t/d*1000;const pt=document.getElementById("ptime");if(pt)pt.textContent=fmtT(t)+" / "+fmtT(d);
+    if(st!==1||!d)return;
+    const w=S.wv[id],n=Math.ceil(d/BK);if(w.n!==n){w.n=n;w.b=w.b.padEnd(n,"0").slice(0,n)}
+    const k=Math.min(n-1,Math.floor(t/BK));if(w.b[k]!=="1")w.b=w.b.slice(0,k)+"1"+w.b.slice(k+1);
+    w.t=Math.floor(t);S.wt[today()]=(S.wt[today()]||0)+1;
+    if(!L.fast&&!S.st[lid])S.st[lid]=1;
+    if(L.fast&&lesWatched(lid)&&L.fast.lessons.some(x=>(S.st[x.id]||0)<2)){L.fast.lessons.forEach(x=>{if((S.st[x.id]||0)<2)S.st[x.id]=2});done=" · 🎉 دروس الوحدة صارت «خلصت»"}
+    if(!L.fast&&lesWatched(lid)&&S.st[lid]<2){S.st[lid]=2;done=" · 🎉 الدرس «خلصت» — اعمل اختبار المستوى"}
+    const p=wPct(id);document.getElementById("vstat").textContent=`حضرت ${p}%${p>=90?" ✓":""} · اليوم ${Math.round(S.wt[today()]/60)} د${done}`;save()},1000);
+}
+function pctl(d,t){if(!ytP?.getPlayerState)return;
+  if(d.pp){ytP.getPlayerState()===1?ytP.pauseVideo():ytP.playVideo()}
+  else if(d.sk)ytP.seekTo(Math.max(0,ytP.getCurrentTime()+ +d.sk),true);
+  else if(d.fs){const w=document.getElementById("pw");document.fullscreenElement?document.exitFullscreen():w.requestFullscreen?.()}
+  else return false;return true}
+document.addEventListener("keydown",e=>{if(!ytP?.getPlayerState||document.getElementById("modal").style.display!=="flex"||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.code==="Space"){e.preventDefault();pctl({pp:1})}else if(e.key==="ArrowLeft")pctl({sk:"10"});else if(e.key==="ArrowRight")pctl({sk:"-10"})});
+document.addEventListener("input",e=>{if(e.target.id==="pseek"&&ytP?.getDuration)ytP.seekTo(e.target.value/1000*ytP.getDuration(),true)});
+document.addEventListener("change",e=>{if(e.target.id==="pspd"){S.speed=+e.target.value;save();ytP?.setPlaybackRate?.(S.speed)}});
+// ---------- المستويات ----------
+const passed=id=>(S.lq[id]??-1)>=PASS;            // نجح باختبار الدرس
+const doneL=id=>(S.st[id]||0)>=2;
+const unlocked=id=>{const L=LES[id];return !L.prev||doneL(L.prev)||passed(L.prev)||(S.st[id]||0)>0};
+const unitOpen=u=>u.lessons.every(l=>passed(l.id));
+const unitPassed=u=>(S.quiz[u.id]??-1)>=PASS;
+const qOf=lid=>(QB[lid]||[]).map((x,i)=>({lid,i,q:x[0],o:x[1],a:x[2],e:x[3]||""}));
+const sumHTML=id=>SUMMARIES[id]?`${typeof AUD!=="undefined"&&AUD.has(id)?`<div class="mut" style="margin:6px 0">🔊 اسمع الملخص <audio controls preload="none" src="صوت/${id}.mp3" style="height:32px;vertical-align:middle;max-width:100%"></audio></div>`:""}<ul>${SUMMARIES[id].trim().split(/\r?\n/).map(x=>`<li${x.includes("⚠")?' class="warn"':""}>${fmt(x)}</li>`).join("")}</ul>`:'<p class="mut">ما في ملخص لهالدرس بعد.</p>';
+
+// ---------- محرك الخطة ----------
+function plan(days=21){
+  const rem={},queue={};
+  SUBJECTS.forEach(s=>{queue[s.id]=lessons(s).filter(l=>w(l.id)<1).map(l=>({l,h:+(H(l)*(1-w(l.id))).toFixed(2)})).filter(x=>x.h>=.25);
+    rem[s.id]=queue[s.id].reduce((a,x)=>a+x.h,0)});
+  const shift=day0(CONFIG.shiftDate+"T00:00"), out=[], R=CONFIG.reviewDaysBeforeExam, MF=CONFIG.mathFirstUntil&&day0(CONFIG.mathFirstUntil+"T00:00");
+  const last=Math.max(...SUBJECTS.map(dLeft));
+  for(let i=0;i<=Math.min(days,last);i++){
+    const date=new Date(TODAY);date.setDate(date.getDate()+i);
+    let cap=date<shift?S.hb:S.ha; const tasks=[];
+    const ex=SUBJECTS.filter(s=>dLeft(s)===i);
+    if(ex.length){tasks.push(...ex.map(s=>({s,t:"🎯 امتحان "+s.name,h:0})));cap=Math.min(cap,2)}
+    const rev=SUBJECTS.filter(s=>{const d=dLeft(s)-i;return d>0&&d<=R});
+    if(rev.length&&!ex.length){rev.forEach(s=>tasks.push({s,t:"مراجعة شاملة + امتحان شامل + وزاريات + دفتر الأخطاء",h:+(cap/rev.length).toFixed(1)}));out.push({date,tasks});continue}
+    while(cap>0.24){
+      let best=null,bs=-1;
+      SUBJECTS.forEach(s=>{const dl=dLeft(s)-i-R; if(dl<=0||!queue[s.id].length)return; if(MF&&date<MF&&s.id[0]!=="m")return; // قبل امتحانات الرياضيات: رياضيات بس // الرياضيات أول
+        let sc=rem[s.id]/dl*(1+prio(s)*.15); if(tasks.some(t=>t.s===s))sc*=.4; if(sc>bs){bs=sc;best=s}}); // نوّع المواد باليوم
+      if(!best)break;
+      const q=queue[best.id][0], take=Math.min(q.h,cap,1);
+      const prev=tasks.find(t=>t.l===q.l);
+      prev?prev.h+=take:tasks.push({s:best,l:q.l,t:q.l.name,h:take});
+      q.h-=take;cap-=take;rem[best.id]-=take; if(q.h<=0.01)queue[best.id].shift();
+    }
+    if(cap>=0.5){const nx=SUBJECTS.filter(s=>dLeft(s)-i>0&&(!MF||date>=MF||s.id[0]==="m")).sort((a,b)=>dLeft(a)-dLeft(b))[0];
+      if(nx)tasks.push({s:nx,t:"مراجعة: وزاري + 🔥 تحدي + دفتر الأخطاء + فيديوهات اللوح",h:+cap.toFixed(1)})}
+    out.push({date,tasks});
+  }
+  return {out,rem};
+}
+function risk(){
+  const shift=day0(CONFIG.shiftDate+"T00:00");
+  return SUBJECTS.map(s=>{let cap=0;for(let i=0;i<dLeft(s)-CONFIG.reviewDaysBeforeExam;i++){const d=new Date(TODAY);d.setDate(d.getDate()+i);cap+=d<shift?S.hb:S.ha}
+    const need=lessons(s).reduce((a,l)=>a+H(l)*(1-w(l.id)),0);return {s,need,cap}});
+}
+
+// ---------- الصفحات ----------
+const V={
+home(){
+  const all=SUBJECTS.flatMap(lessons), p=plan(0).out[0], nm=Object.keys(S.mist).length;
+  let h=`<div class="card"><div class="mut">الإنجاز الكلي</div><div class="big">${pct(all)}%</div><div class="bar"><i style="width:${pct(all)}%;background:var(--acc)"></i></div>
+  ${nm?`<p class="warn" style="margin:10px 0 0">عندك ${nm} سؤال بدفتر الأخطاء — <a href="#" data-tab="mist">راجعها</a></p>`:""}</div>${focusCard()}<h2>🎬 كمّل من وين وقفت</h2><div class="card">${SUBJECTS.map(s=>{const n=nextUp(s);if(!n)return "";const L=LES[n.lid];return `<div class="task"><span class="dot" style="background:${s.color}"></span><span style="flex:1"><b>${s.name}</b>${s.teacher?` <span class="mut">· أ. ${s.teacher.split(" (")[0]}</span>`:""}<br>${esc(tOf(vidsOf(n.lid)[n.i],n.i))} <span class="mut">· م${L.lv} ${L.name}${wPct(n.id)?` · وصلت ${wPct(n.id)}%`:""}</span></span>${(S.ck[s.id]??=wCount(s),wCount(s)-S.ck[s.id]>=3)?`<button class="btn" style="background:#e5484d" data-ck="${s.id}">🎯 فحص سريع أول</button>`:""}<button class="btn" data-play="${n.lid}|${n.i}">▶ كمّل</button></div>`}).join("")}</div>${S.wt[today()]?`<p class="mut">🎬 حضرت اليوم ${Math.round(S.wt[today()]/60)} دقيقة فيديو</p>`:""}<h2>العدّ التنازلي</h2><div class="grid">`;
+  SUBJECTS.forEach(s=>{const p=pct(lessons(s)),lv=lessons(s).filter(l=>passed(l.id)).length;h+=`<div class="card"><div style="color:${s.color};font-weight:600">${s.name}</div>
+    <div class="big cd" data-d="${s.exam}">—</div><div class="mut">${s.exam.split("-").reverse().join("/")} · ${p}% منجز · مستوى ${lv}/${lessons(s).length}${s.sessionsSeed?" · حصة "+(S.sess[s.id]||0)+" عند أ. "+s.teacher:""}</div>
+    <div class="bar"><i style="width:${p}%;background:${s.color}"></i></div></div>`});
+  h+=`</div><h2>مهام اليوم</h2><div class="card">${p.tasks.length?p.tasks.map(t=>`<div class="task"><span class="dot" style="background:${t.s.color}"></span><span style="flex:1">${t.s.name}: ${esc(t.t)}</span>${t.h?`<span class="mut">${+t.h.toFixed(1)} س</span>`:""}${t.l?`<button class="pill s${S.st[t.l.id]||0}" data-l="${t.l.id}">${ST[S.st[t.l.id]||0]}</button>`:""}</div>`).join(""):"ولا إشي — يوم راحة 👌"}</div>`;
+  h+=`<p><button class="pill ${S.crunch?"s2":""}" data-crunch="1">${S.crunch?"⚡ وضع الاستعجال: شغّال":"⚡ وضع الاستعجال: مطفي"}</button> <span class="mut">${S.crunch?"الأساسي أول، الدروس الخفيفة ملخص بس، والحصص الطويلة بلا فايدة بتتنط.":"كل الدروس بالكامل."}</span>
+  <button class="pill" data-gem="1">🤖 اسأل Gemini عن خطتي</button></p>${S.gans?`<details class="card"><summary>🤖 آخر نصيحة من Gemini <span class="mut">(${S.gans.d})</span></summary><div style="white-space:pre-wrap">${esc(S.gans.t)}</div></details>`:""}`;
+  const r=risk().filter(x=>x.need>x.cap);
+  if(r.length)h+=`<p class="warn">⚠ الوقت مش كافي لـ: ${r.map(x=>`${x.s.name} (بدها ${x.need.toFixed(0)}س ومتاح ${x.cap.toFixed(0)}س)`).join("، ")} — زيد ساعاتك من الإعدادات أو قلل ساعات الدروس.</p>`;
+  return h;
+},
+subjects(){
+  return `<p class="mut">كل درس = مستوى. خلّص المستوى (علّمه «خلصت») ⇐ اختبار المستوى ⇐ ينفتح اللي بعده. لما تنجح بكل مستويات الوحدة ⇐ ينفتح امتحان الوحدة.</p>`+SUBJECTS.map(s=>`<h2 style="color:${s.color}">${s.name} — ${pct(lessons(s))}% ${s.sessionsSeed?`<span class="mut">· أ. ${s.teacher} · وصلت حصة <input type="number" style="width:60px" data-sess="${s.id}" value="${S.sess[s.id]||0}"></span>`:""}</h2>`+
+    s.units.map(u=>{const op=unitOpen(u),q=S.quiz[u.id];
+      return `<div class="unit"><div class="uh"><b style="flex:1">${u.name}</b><span class="mut">${pct(u.lessons)}%</span>
+      <button class="btn${op?"":" ghost"}" data-uexam="${u.id}" ${op?"":"disabled"}>${op?(q!=null?`امتحان الوحدة (${Math.round(q*100)}%)${unitPassed(u)?" ✓":""}`:"🎯 امتحان الوحدة"):"🔒 امتحان الوحدة"}</button></div>`+
+      (FST[u.id]?`<div class="les" style="background:#f5a52412"><button class="pill ${S.fast[s.id]?"s2":""}" data-fast="${s.id}">${S.fast[s.id]?"⚡ السريع: شغّال":"⚡ فعّل السريع"}</button>
+      <span class="n"><b>مكثف الطوارئ</b> <span class="mut">· أ. ${s.teacher} · ${FST[u.id].yt.length} حصص · ${FST[u.id].h}س${S.fast[s.id]?" — الخطة محسوبة عليه":" — بدل الشرح الكامل"}</span></span>${yt({id:u.id+"F"})}</div>`:"")+
+      u.lessons.map(l=>{const L=LES[l.id],lk=!unlocked(l.id),st=S.st[l.id]||0,lq=S.lq[l.id];
+        return wrapOld(l.id,`<div class="les${lk?" lock":""}">${lk?`<button class="pill" data-open="${l.id}">🔒 مقفل</button>`:`<button class="pill s${st}" data-l="${l.id}">${ST[st]}</button>`}
+        <span class="n"><span class="lv">م${L.lv}</span>${l.name} ${impB(l.id)} ${passed(l.id)?"⭐":""} <span class="mut">· ${H(l)}س</span></span>
+        <a target="_blank" href="${bookOf(s,u)}#page=${l.page}">📖 ص${l.page}</a> ${yt(l)}
+        <button class="pill" data-sum="${l.id}">📄 ملخص</button>
+        ${st>=2&&QB[l.id]?`<button class="pill ${passed(l.id)?"s2":"s1"}" data-lexam="${l.id}">🎯 ${lq!=null?Math.round(lq*100)+"%":"اختبار المستوى"}</button>`:""}
+        <button class="pill" data-note="${l.id}">📝${S.notes[l.id]?" ✓":""}</button>
+        <div class="sum" style="display:none" id="s_${l.id}">${sumHTML(l.id)}</div>
+        <div style="width:100%;display:none" id="n_${l.id}"><textarea data-nt="${l.id}" placeholder="ملاحظاتك على الدرس…">${esc(S.notes[l.id]||"")}</textarea></div></div>`)}).join("")+`</div>`}).join("")).join("");
+},
+exams(){
+  return SUBJECTS.map(s=>{const pl=lessons(s).filter(l=>passed(l.id)), allU=s.units.every(unitPassed), f=S.full[s.id];
+    const ps=(typeof PAST_EXAMS!=="undefined"?PAST_EXAMS:[]).filter(x=>x.s===s.id);
+    return `<h2 style="color:${s.color}">${s.name}</h2><div class="card">
+    <p><b>امتحانات الوحدات:</b> ${s.units.map(u=>`${unitPassed(u)?"✅":unitOpen(u)?"🟡":"🔒"} ${u.name.split(":")[0]}`).join(" · ")}</p>
+    <p><button class="btn" data-full="${s.id}" ${pl.length?"":"disabled"}>📝 امتحان تجريبي على اللي خلصته (${pl.length} مستوى)</button>
+    <button class="btn" data-full="${s.id}" data-all="1" ${allU?"":"disabled"}>${allU?"🏆":"🔒"} الامتحان الشامل (نمط وزاري)</button>
+    ${f!=null?`<span class="mut"> آخر نتيجة: ${Math.round(f*100)}%</span>`:""}</p>
+    <p class="mut">الشامل بينفتح لما تنجح بكل امتحانات الوحدات. 25 سؤال عشوائي من كل المادة + مؤقت.</p>
+    ${(typeof WIZ!=="undefined"?WIZ:[]).map((w,k)=>w.s===s.id?`<p><button class="btn" data-wiz="${k}">${w.hard||w.tag?"":"📜 "}${esc(w.name)} — ${w.q.length} سؤال · ${w.min} د</button>${w.pdf?` <a target="_blank" href="${w.pdf}" class="mut">📄 الورقة الأصلية</a>`:""}${S.wz?.[k]!=null?` <span class="mut">آخر علامة: ${Math.round(S.wz[k]*100)}%</span>`:""}</p>`:"").join("")}
+    <p><b>وزاريات سنوات سابقة:</b> ${ps.length?ps.map(x=>`<a target="_blank" href="${x.url}">📄 ${esc(x.name)}</a>`).join(" · "):'<span class="mut">ما في ملفات بعد — ضيفها بـ questions.js (PAST_EXAMS)</span>'}
+    · <a target="_blank" href="https://www.google.com/search?q=${encodeURIComponent("امتحانات وزارية توجيهي "+s.name+" المنهاج الجديد مع الإجابات pdf")}">🔎 دوّر عليها</a></p></div>`}).join("");
+},
+mist(){
+  const M=Object.entries(S.mist);
+  if(!M.length)return `<div class="card">دفتر الأخطاء فاضي ✨ — أي سؤال بتغلط فيه بأي اختبار بينزل هون تلقائياً، ومعه رابط فيديو الدرس وملخصه.</div>`;
+  const by={};M.forEach(([k,v])=>{const [lid]=k.split("#");(by[lid]??=[]).push(k)});
+  return `<div class="card"><b>${M.length} سؤال غلطت فيهم.</b> كل سؤال بيطلع من الدفتر لما تجاوبه صح مرتين بالمراجعة.<br><br><button class="btn" data-mquiz="1">🔁 اختبرني بأخطائي</button></div>`+
+  Object.entries(by).map(([lid,ks])=>{const L=LES[lid];return `<h2 style="color:${L.s.color}">${L.s.name} · م${L.lv} ${L.name}</h2>
+    <p>${vidA(L,"▶ ارجع للفيديو")} · <a target="_blank" href="${bookOf(L.s,L.u)}#page=${L.page}">📖 الكتاب ص${L.page}</a> · <a href="#" data-sum2="${lid}">📄 الملخص</a></p>
+    <div class="sum" style="display:none" id="s2_${lid}">${sumHTML(lid)}</div>`+
+    ks.map(k=>{const q=qOf(lid)[+k.split("#")[1]];if(!q)return"";return `<div class="mis"><b>${fmt(q.q)}</b><br><span class="ok">✓ ${fmt(q.o[q.a])}</span> ${q.e?`<span class="mut">— ${fmt(q.e)}</span>`:""}<br><span class="mut">غلطت ${S.mist[k].n} مرة · صح بالمراجعة ${S.mist[k].ok}/2</span></div>`}).join("")}).join("");
+},
+plan(){
+  const {out}=plan(60);
+  return `<p class="mut">الخطة تتحدث لحالها كل ما تعلّم درس. قبل ${CONFIG.shiftDate.split("-").reverse().join("/")}: ${S.hb}س/يوم، بعده: ${S.ha}س/يوم. آخر ${CONFIG.reviewDaysBeforeExam} يوم قبل كل امتحان مراجعة.</p>
+  <div class="card"><table>${out.map(d=>`<tr><td style="white-space:nowrap" class="mut">${d.date.toLocaleDateString("ar-JO-u-nu-latn",{weekday:"short",day:"numeric",month:"numeric"})}</td><td>${
+    d.tasks.map(t=>`<div class="task"><span class="dot" style="background:${t.s.color}"></span>${t.s.name}: ${esc(t.t)} ${t.h?`<span class="mut">(${+t.h.toFixed(1)}س)</span>`:""}</div>`).join("")||'<span class="mut">فاضي</span>'}</td></tr>`).join("")}</table></div>`;
+},
+muk(){
+  const s=SUBJECTS.find(x=>x.id===mukS)||SUBJECTS[0], M=MUKATHAF[s.id]||{}, li=t=>`<ul>${(t||"").trim().split(/\r?\n/).map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;
+  return `<p class="noprint">${SUBJECTS.map(x=>`<button class="pill${x.id===s.id?" s3":""}" data-muk="${x.id}">${x.name}</button>`).join(" ")} <button class="btn ghost" onclick="print()">🖨 اطبع</button></p>
+  <h2 style="color:${s.color}">مكثّف ${s.name}</h2><div class="card"><b>${fmt(M.goal||"")}</b><h3>الاستراتيجية</h3>${li(M.plan)}</div>
+  <h2>⚡ أهم الأفكار والقوانين</h2><div class="card sum">${li(M.top)}</div>`+
+  s.units.map(u=>`<h2>${u.name}</h2>`+u.lessons.map(l=>wrapOld(l.id,`<div class="card" style="margin:8px 0"><b>م${LES[l.id].lv} ${l.name}</b> <span class="mut noprint">· ${vidA(LES[l.id],"▶")} · ${(QB[l.id]||[]).length} سؤال</span>${sumHTML(l.id)}</div>`)).join("")).join("");
+},
+settings(){
+  return `<div class="card"><h2 style="margin-top:0">الوقت والأولوية</h2>
+  <p>ساعات يومياً قبل ${CONFIG.shiftDate}: <input type="number" step=".5" data-cfg="hb" value="${S.hb}"> &nbsp; بعده: <input type="number" step=".5" data-cfg="ha" value="${S.ha}"></p>
+  ${SUBJECTS.map(s=>`<p>أولوية ${s.name} (1–5): <input type="number" min=1 max=5 data-prio="${s.id}" value="${prio(s)}"></p>`).join("")}
+  </div><h2>نسخة احتياطية</h2><div class="card"><button class="btn" id="exp">⬇ صدّر تقدمي</button> <label class="btn ghost">⬆ استورد<input type="file" id="imp" hidden accept=".json"></label>
+  <h2>🤖 Gemini</h2><div class="card"><p class="mut">حط مفتاح Gemini API المجاني (من aistudio.google.com ← Get API key). بينحفظ بهالمتصفح بس.</p><input type="password" data-gk="1" value="${esc(S.gkey||"")}" placeholder="AIza..." style="width:100%"></div>
+  <p class="mut">التقدم محفوظ تلقائياً بهالمتصفح. صدّر نسخة كل فترة احتياط.</p><button class="btn ghost" id="reset">مسح كل التقدم</button></div>`;
+}};
+const TABS={home:"الرئيسية",subjects:"المستويات",muk:"المكثف",exams:"الامتحانات",mist:"أخطائي",plan:"الخطة",settings:"الإعدادات"};
+let mukS="m1";
+let tab=location.hash.slice(1); if(!V[tab])tab="home";
+function render(){
+  const nm=Object.keys(S.mist).length;
+  document.getElementById("nav").innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${v}${k==="mist"&&nm?`<span class="badge">${nm}</span>`:""}</button>`).join("");
+  document.getElementById("app").innerHTML=V[tab](); tick();
+}
+function tick(){document.querySelectorAll(".cd").forEach(e=>{let ms=new Date(e.dataset.d+"T09:00")-new Date();
+  if(ms<0){e.textContent="انتهى ✓";return}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  e.textContent=`${d}ي ${h}س ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`})}
+setInterval(tick,1000);
+
+// ---------- محرك الاختبار ----------
+let timerId=null;
+function runQuiz(title,items,onDone,{review=false,timer=false}={}){
+  items=shuf(items); let ans=0,score=0; const wrong=[], t0=Date.now(), box=document.getElementById("mbox");
+  box.innerHTML=`<div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">${title}</h2>${timer?'<span class="mut" id="qtimer">0:00</span>':""}<button class="pill" id="qclose" style="margin-right:8px">✕</button></div>
+  <p class="mut">${items.length} سؤال</p>`+items.map((q,i)=>`<div style="margin:14px 0" data-qi="${i}"><b>${i+1}. ${fmt(q.q)}</b>${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${fmt(o)}</button>`).join("")}<div class="ex"></div></div>`).join("")+`<div id="qres"></div>`;
+  document.getElementById("modal").style.display="flex"; box.scrollTop=0;
+  clearInterval(timerId); if(timer)timerId=setInterval(()=>{const s=(Date.now()-t0)/1e3|0,e=document.getElementById("qtimer");if(e)e.textContent=`${s/60|0}:${String(s%60).padStart(2,"0")}`},1000);
+  box.onclick=e=>{
+    if(e.target.id==="qclose"){closeModal();return}
+    const b=e.target.closest(".opt"); if(!b)return; const wrap=b.parentNode; if(wrap.dataset.done)return; wrap.dataset.done=1;
+    const q=items[+wrap.dataset.qi], ok=+b.dataset.o===q.a, key=q.lid+"#"+q.i;
+    b.classList.add(ok?"good":"bad"); wrap.querySelectorAll(".opt")[q.a].classList.add("good");
+    if(ok){score++; if(S.mist[key]){S.mist[key].ok++; if(S.mist[key].ok>=2||!review&&S.mist[key].ok>=2)delete S.mist[key]}}
+    else{wrong.push(q); const m=S.mist[key]??={n:0,ok:0}; m.n++; m.ok=0;
+      wrap.querySelector(".ex").innerHTML=`<div class="mis">${q.e?fmt(q.e)+"<br>":""}<a href="#" data-sx="${q.lid}">📄 ملخص هالفكرة من الدرس</a> <span class="mut">(الفيديو بيطلعلك بالنتيجة آخر الامتحان)</span><div class="sum" style="display:none">${sumHTML(q.lid)}</div></div>`}
+    save();
+    if(++ans===items.length){clearInterval(timerId); const r=score/items.length;
+      const byL={};wrong.forEach(q=>byL[q.lid]=(byL[q.lid]||0)+1);
+      document.getElementById("qres").innerHTML=`<div class="card"><b style="font-size:20px" class="${r>=PASS?"ok":"warn"}">${score}/${items.length} — ${Math.round(r*100)}% ${r>=PASS?"✓ ناجح":"✗ أقل من "+Math.round(PASS*100)+"%"}</b>${timer?`<span class="mut"> · ${((Date.now()-t0)/6e4).toFixed(1)} دقيقة</span>`:""}
+      ${wrong.length?`<p><b>ارجع لهدول قبل ما تكمل:</b></p><ul>${Object.entries(byL).map(([lid,n])=>{const L=LES[lid];return `<li>${L.s.name} · م${L.lv} ${L.name} (${n} غلط) — ${vidA(L,"▶ ارجع لحصص الدرس")} · <a href="#" data-sx="1">📄 ملخص الدرس</a> · <a target="_blank" href="${bookOf(L.s,L.u)}#page=${L.page}">📖 ص${L.page}</a><div class="sum" style="display:none">${sumHTML(lid)}</div></li>`}).join("")}</ul><p class="mut">الأسئلة اللي غلطت فيها انحفظت بـ«أخطائي».</p>`:"<p>ولا غلطة 👏</p>"}
+      ${onDone(r)||""}<button class="btn" id="qclose">تمام</button></div>`;
+      document.getElementById("qres").scrollIntoView({behavior:"smooth"});}
+  };
+}
+function closeModal(){bdStop();clearInterval(timerId);clearInterval(ytT);ytP?.destroy?.();ytP=null;document.getElementById("mbox").style.maxWidth="";document.getElementById("modal").style.display="none";render()}
+function lessonExam(lid){const L=LES[lid];
+  runQuiz(`🎯 م${L.lv}: ${L.name}`,qOf(lid),r=>{S.lq[lid]=Math.max(r,S.lq[lid]??0);if(r>=PASS&&(S.st[lid]||0)<2)S.st[lid]=2;save();
+    const nx=lessons(L.s)[L.lv];
+    return r>=PASS?`<p class="ok">⭐ المستوى م${L.lv} مُتقن.${nx?` انفتح م${L.lv+1}: ${nx.name}`:""}${unitOpen(L.u)&&!unitPassed(L.u)?` — وانفتح امتحان ${L.u.name.split(":")[0]} 🎯`:""}</p>`
+      :`<p class="warn">ارجع للفيديو والملخص وأعد الاختبار. المستوى اللي بعده بيضل مفتوح إذا علّمت الدرس «خلصت»، بس النجمة ⭐ وامتحان الوحدة ما بينفتحوا إلا بالنجاح.</p>`})}
+function unitExam(uid){const s=SUBJECTS.find(s=>s.units.some(u=>u.id===uid)),ui=s.units.findIndex(u=>u.id===uid),u=s.units[ui],nx=s.units[ui+1];
+  runQuiz(`🎯 امتحان ${u.name}`,u.lessons.flatMap(l=>qOf(l.id)),r=>{S.quiz[uid]=Math.max(r,S.quiz[uid]??0);save();
+    return `<p><b>الخطوة الجاية:</b></p><ul>${r>=PASS?`<li class="ok">✅ اجتزت الوحدة — علّم دروسها «راجعت».</li>`:`<li class="warn">راجع دروس الأخطاء فوق وأعد الامتحان.</li>`}
+    <li>حل «${s.id.startsWith("m")?"اختبار نهاية الوحدة":"مراجعة الوحدة"}» بالكتاب <a target="_blank" href="${bookOf(s,u)}#page=${u.reviewPage}">ص${u.reviewPage}</a>.</li>
+    <li>${nx?"كمّل «"+nx.name+"»":"خلصت وحدات "+s.name+" — روح على «الامتحانات» وافتح الشامل."}</li></ul>`},{timer:true})}
+function fullExam(sid,all){const s=SUBJECTS.find(x=>x.id===sid);
+  const pool=lessons(s).filter(l=>all||passed(l.id)).flatMap(l=>qOf(l.id));
+  runQuiz(all?`🏆 الامتحان الشامل — ${s.name}`:`📝 تجريبي — ${s.name}`,shuf(pool).slice(0,25),r=>{if(all){S.full[sid]=r;save()}
+    return `<p>${r>=.9?"جاهز للوزاري 💪 — كمّل بحل وزاريات سنوات سابقة بوقت حقيقي.":r>=PASS?"منيح — ركّز على الدروس اللي فوق وحل وزاريات.":"في فجوات — ارجع للدروس اللي فوق قبل الوزاريات."}</p>`},{timer:true})}
+function mistQuiz(){const items=Object.keys(S.mist).map(k=>{const [lid,i]=k.split("#");return qOf(lid)[+i]}).filter(Boolean);
+  runQuiz("🔁 مراجعة أخطائي",items,r=>`<p class="mut">باقي بالدفتر: ${Object.keys(S.mist).length}</p>`,{review:true})}
+
+
+// ---------- Gemini: خطة ذكية ----------
+async function askGem(silent){const box=silent?document.createElement("div"):document.getElementById("mbox");if(!silent){document.getElementById("modal").style.display="flex";box.onclick=e=>{if(e.target.id==="qclose")closeModal()}}if(silent&&!S.gkey)return;
+  if(!S.gkey){box.innerHTML='<p>حط مفتاح Gemini من «الإعدادات» أول.</p><button class="btn" id="qclose">تمام</button>';return}
+  box.innerHTML='<p>🤖 Gemini بيفكر بخطتك…</p>';
+  const L=SUBJECTS.map(s=>`${s.name} (امتحانه ${s.exam}، باقي ${dLeft(s)} يوم${s.teacher?"، الأستاذ "+s.teacher:""})::\n`+lessons(s).map(l=>`- ${l.name}: ${ST[S.st[l.id]||0]}، أهمية ${IMPv(l.id)}/3، باقي ${(H(l)*(1-w(l.id))).toFixed(1)} ساعة${S.lq[l.id]!=null?"، اختباره "+Math.round(S.lq[l.id]*100)+"%":""}${Object.keys(S.mist).filter(k=>k.startsWith(l.id+"#")).length?"، أخطاء "+Object.keys(S.mist).filter(k=>k.startsWith(l.id+"#")).length:""}`).join("\n")).join("\n\n");
+  const B7=plan(7).out.map(d=>"\n"+d.date.toISOString().slice(5,10)+": "+d.tasks.map(t=>t.s.name+" — "+t.t+(t.h?" "+(+t.h).toFixed(1)+"س":"")).join("، ")).join("");
+  const prompt=`أنت مدرّس خصوصي ذكي لطالب توجيهي أردني علمي. اليوم ${today()}. وقته: ${S.hb} ساعة باليوم لحد ${CONFIG.shiftDate} وبعدها ${S.ha}. هو راسب بالرياضيات فهي أولويته: قبل ${CONFIG.mathFirstUntil} رياضيات بس، وبعدها كيمياء وأحياء بالمكثف. خطة البرنامج للأيام الجاية:${B7}. هاي حالته:\n${L}\n\nراجع خطة البرنامج: إذا في غلط أو إشي ناقص قوله. اعطيه بالعامية الأردنية وباختصار: 0) هل ماشي صح ولا متأخر، وبكم ساعة. 1) أهم 5 إشي يدرسهم هالأسبوع بالترتيب ولِيش. 2) شو يأجّل أو يكتفي بملخصه. 3) خطة يومية للـ 7 أيام الجاية بالساعات. 4) نصيحة وحدة من أخطائه. بدون مقدمات.`;
+  try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key="+encodeURIComponent(S.gkey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    const j=await r.json();const t=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||("خطأ: "+(j.error?.message||r.status));
+    if(j.candidates)S.gans={t,d:today()};save();box.innerHTML=`<h2>🤖 خطة Gemini</h2><div style="white-space:pre-wrap">${esc(t)}</div><button class="btn" id="qclose">تمام</button>`}
+  catch(e){box.innerHTML=`<p>ما قدرت أوصل لـ Gemini: ${esc(e.message)}</p><button class="btn" id="qclose">تمام</button>`}}
+
+// ---------- 🧑‍🏫 فيديو اللوح (صوت + كتابة) ----------
+let bdA=null,bdR=0;
+function bdStop(){if(bdA){bdA.pause();bdA.onended=null;bdA=null}cancelAnimationFrame(bdR)}
+function boardPlay(lid,from=0){const L=LES[lid],st=BOARD[lid],box=document.getElementById("mbox");bdStop();
+  document.getElementById("modal").style.display="flex";box.style.maxWidth="980px";
+  box.innerHTML=`<div style="display:flex;align-items:center"><h2 style="margin:0;flex:1;font-size:16px">🧑‍🏫 ${esc(L.name)} <span class="mut" style="font-weight:400">· ${L.s.name}</span></h2><button class="pill" id="qclose">✕</button></div>
+  <div class="bw" id="bw"><div class="bb" id="bb"></div><div class="bctl"><button data-bs="-1">⏮</button><button data-bs="0" id="bpp">⏸</button><button data-bs="1">⏭</button><span class="sp"></span><span id="bst"></span><button data-bsp="1">${S.speed||1}x</button><button data-bfs="1">⛶</button></div></div>
+  <p class="mut">ركّز على اللوح وحلّ مع الصوت. بعدها حل اختبار الدرس.</p>`;
+  let i=from;const bb=document.getElementById("bb");
+  const ln=(t,full)=>{const d=document.createElement("div");const h=t.startsWith("!");d.className="ln"+(h?" r":"");d.dataset.t=h?t.slice(1):t;d.textContent=full?d.dataset.t:"";bb.appendChild(d);return d};
+  function go(k){bdStop();i=Math.max(0,Math.min(st.length-1,k));bb.innerHTML="";let s0=i;while(s0>0&&!st[s0][2])s0--;
+    for(let j=s0;j<i;j++)st[j][1].forEach(t=>ln(t,1));
+    if(i===0&&bb.firstChild===null){}
+    const els=st[i][1].map(t=>ln(t,0)); if(i===0&&els[0])els[0].classList.add("h");
+    const pen=document.createElement("span");pen.className="pen";pen.textContent="✍️";
+    const tot=els.reduce((a,e)=>a+e.dataset.t.length,0);
+    document.getElementById("bst").textContent=`${i+1}/${st.length}`;
+    bdA=new Audio(`لوح/${lid}_${i}.mp3`);bdA.playbackRate=S.speed||1;bdA.play().catch(()=>{});document.getElementById("bpp").textContent="⏸";
+    const tick=()=>{if(!bdA)return;const dur=bdA.duration||8,f=Math.min(1,bdA.currentTime/(dur*.8));let n=Math.floor(f*tot);
+      els.forEach(e=>{const t=e.dataset.t,c=Math.max(0,Math.min(t.length,n));n-=t.length;e.textContent=t.slice(0,c);if(c>0&&c<t.length||(c===t.length&&n<=0&&n>-1))e.appendChild(pen)});
+      if(f<1)bdR=requestAnimationFrame(tick);else pen.remove()};
+    bdR=requestAnimationFrame(tick);
+    bdA.onended=()=>{els.forEach(e=>e.textContent=e.dataset.t);if(i<st.length-1)setTimeout(()=>{if(bdA&&bdA.ended)go(i+1)},600);else{(S.bdw??={})[lid]=1;save();
+      const e=document.createElement("div");e.className="end";e.innerHTML=`<b>✅ خلصنا ${esc(L.name)}</b><div><button class="btn" data-bs="restart">↺ من الأول</button> <button class="btn" data-bq="${lid}">📝 اختبار الدرس</button></div>`;bb.appendChild(e)}}}
+  box.onclick=e=>{const t=e.target,d=t.dataset;
+    if(t.id==="qclose"){closeModal();return}
+    if(d.bs==="restart")go(0);else if(d.bs==="0"){if(bdA){if(bdA.paused){bdA.play();t.textContent="⏸";bdR=requestAnimationFrame(()=>{})}else{bdA.pause();t.textContent="▶"}}}
+    else if(d.bs)go(i+ +d.bs);
+    else if(d.bsp){const sp=[1,1.25,1.5,1.75,2],n=sp[(sp.indexOf(S.speed||1)+1)%sp.length];S.speed=n;save();t.textContent=n+"x";if(bdA)bdA.playbackRate=n}
+    else if(d.bfs){const w=document.getElementById("bw");document.fullscreenElement?document.exitFullscreen():w.requestFullscreen?.()}
+    else if(d.bq){closeModal();lessonExam(d.bq)}};
+  go(i)}
+setTimeout(()=>{if(S.gkey&&S.gans?.d!==today())askGem(true).then(()=>render())},3000); // Gemini بيراجع الخطة كل يوم لحاله
+
+// ---------- ⏱️ تركيز (بومودورو) + سلسلة الأيام + هدف اليوم ----------
+let ftT=0,ftEnd=0,ftMin=0;
+const streak=()=>{let n=0;const d=new Date();if(!S.act?.[d.toLocaleDateString("en-CA")])d.setDate(d.getDate()-1);while(S.act?.[d.toLocaleDateString("en-CA")]){n++;d.setDate(d.getDate()-1)}return n};
+function focusCard(){const m=S.focus?.[today()]||0,goal=(new Date()<day0(CONFIG.shiftDate+"T00:00")?S.hb:S.ha)*60,p=Math.min(100,Math.round(m/goal*100));
+  return `<div class="card"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><div><div class="mut">🔥 أيام ورا بعض</div><div class="big">${streak()}</div></div>
+  <div style="flex:1;min-width:180px"><div class="mut">⏱️ تركيز اليوم: ${Math.floor(m/60)}س ${m%60}د من ${goal/60}س</div><div class="bar"><i style="width:${p}%;background:var(--acc)"></i></div></div>
+  <div><button class="btn" data-ft="25">⏱️ 25 د</button> <button class="btn ghost" data-ft="50">50 د</button></div></div></div>`}
+function ftStart(min){clearInterval(ftT);ftMin=min;ftEnd=Date.now()+min*6e4;let el=document.getElementById("ft");
+  if(!el){el=document.createElement("div");el.id="ft";el.style.cssText="position:fixed;bottom:14px;left:14px;z-index:60;background:#1c1f26;color:#fff;border:1px solid #f2a541;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;box-shadow:0 4px 18px #0007";el.title="اضغط للإيقاف";el.onclick=()=>{if(confirm("توقف المؤقت؟")){ftLog(Math.round((ftMin*6e4-(ftEnd-Date.now()))/6e4));ftDone()}};document.body.appendChild(el)}
+  ftT=setInterval(()=>{const r=ftEnd-Date.now();if(r<=0){ftLog(ftMin);ftDone();ftBeep();alert("✅ خلصت "+ftMin+" دقيقة تركيز! خذ استراحة 5 دقايق.");return}
+    el.textContent=`⏱️ ${Math.floor(r/6e4)}:${String(Math.floor(r/1e3)%60).padStart(2,"0")}`},500)}
+function ftLog(m){if(m>0){(S.focus??={})[today()]=(S.focus[today()]||0)+m;save()}}
+function ftDone(){clearInterval(ftT);document.getElementById("ft")?.remove();render()}
+function ftBeep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.6)}catch(e){}}
+// ---------- الأحداث ----------
+const tog=n=>n&&(n.style.display=n.style.display==="none"?"block":"none");
+document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
+  if(t.closest("#mbox")){if(pctl(d,t))return;if(d.sx){e.preventDefault();tog(t.parentNode.querySelector(".sum"))}
+    else if(d.play){const[a,b]=d.play.split("|");play(a,+b)}
+    else if(d.delv){const[a,b]=d.delv.split("|");if(confirm("تشيل هالرابط؟")){S.vid[a].splice(+b,1);save();closeModal()}}return}
+  if(d.vl){tog(document.getElementById("vl_"+d.vl));return}
+  if(d.play){e.preventDefault();const[a,b]=d.play.split("|");play(a,+b);return}
+  if(d.addv){const v=prompt("الصق رابط فيديو يوتيوب (أكثر من رابط؟ افصل بينهم بمسافة)");if(!v)return;
+    const ok=v.split(/\s+/).filter(vidId);if(!ok.length){alert("ما لقيت رابط فيديو يوتيوب صالح (رابط قائمة تشغيل لحاله ما بيزبط — افتح الفيديو وانسخ رابطه)");return}
+    (S.vid[d.addv]??=[]).push(...ok);save();render();return}
+  if(d.tab){e.preventDefault();tab=d.tab;location.hash=tab;render()}
+  else if(d.l){S.st[d.l]=((S.st[d.l]||0)+1)%4;save();render()}
+  else if(d.open){if(confirm("المستوى اللي قبله مش مخلّص. بدك تفتحه هيك؟ (مثلاً إذا الأستاذ شرحه)")){S.st[d.open]=1;save();render()}}
+  else if(d.sum)tog(document.getElementById("s_"+d.sum));
+  else if(d.sum2){e.preventDefault();tog(document.getElementById("s2_"+d.sum2))}
+  else if(d.note)tog(document.getElementById("n_"+d.note));
+  else if(d.fast){S.fast[d.fast]=!S.fast[d.fast];save();render()}
+  else if(d.muk){mukS=d.muk;render()}
+  else if(d.lexam)lessonExam(d.lexam);
+  else if(d.uexam)unitExam(d.uexam);
+  else if(d.full)fullExam(d.full,!!d.all);
+  else if(d.mquiz)mistQuiz();
+  else if(d.bd)boardPlay(d.bd);
+  else if(d.ft)ftStart(+d.ft);
+  else if(d.crunch){S.crunch=!S.crunch;save();render()}
+  else if(d.ck){const s=SUBJECTS.find(x=>x.id===d.ck),pool=lessons(s).filter(l=>(S.st[l.id]||0)>=1).flatMap(l=>qOf(l.id));if(!pool.length){S.ck[s.id]=wCount(s);save();render();return}
+    runQuiz("🎯 فحص سريع — "+s.name,shuf(pool).slice(0,6),r=>{S.ck[s.id]=wCount(s);save();return r<PASS?'<p class="warn">ارجع لملخص الدروس اللي غلطت فيها قبل ما تكمل.</p>':'<p>ماشي تمام، كمّل 👌</p>'})}
+  else if(d.gem)askGem();
+  else if(d.wiz){const k=+d.wiz,w=WIZ[k];runQuiz("📜 "+w.name,w.q.map(x=>({lid:x[3],i:x.i,q:x[0],o:x[1],a:x[2],e:x[4]})),r=>{(S.wz??={})[k]=r;save();return `<p>علامتك من ${w.q.length*2}: <b>${Math.round(r*w.q.length*2)}</b></p>`},{timer:true})}
+  else if(t.id==="modal")closeModal();
+  else if(t.id==="exp"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="tawjihi-backup-"+new Date().toISOString().slice(0,10)+".json";a.click()}
+  else if(t.id==="reset"&&confirm("أكيد بدك تمسح كل التقدم؟")){localStorage.removeItem(KEY);location.reload()}
+});
+document.addEventListener("input",e=>{const d=e.target.dataset,v=e.target.value;
+  if(d.nt){S.notes[d.nt]=v;save()}
+  else if(d.sess){S.sess[d.sess]=+v;save()}
+  else if(d.cfg){S[d.cfg]=+v;save()}
+  else if(d.prio){S.prio[d.prio]=+v;save()}
+  else if(d.gk){S.gkey=v.trim();save()}
+});
+document.addEventListener("change",e=>{if(e.target.id!=="imp")return;const r=new FileReader();
+  r.onload=()=>{try{S=JSON.parse(r.result);save();render();alert("تم الاستيراد ✓")}catch{alert("ملف غير صالح")}};r.readAsText(e.target.files[0])});
+render();
+</script>
+</body>
+</html>
