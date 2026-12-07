@@ -105,7 +105,7 @@ const FST=typeof FAST!=="undefined"?FAST:{};
 SUBJECTS.forEach(s=>s.units.forEach(u=>{const f=FST[u.id];if(f)LES[u.id+"F"]={id:u.id+"F",name:"مكثف الطوارئ — "+u.name.split(":")[0],lv:"⚡",yt:f.yt.map(i=>"https://youtu.be/"+i),s,u,page:u.reviewPage,prev:null,fast:u}}));
 const H0=l=>{const L=LES[l.id],f=FST[L.u.id];if(!f||!S.fast[L.s.id])return l.hours;const t=L.u.lessons.reduce((a,x)=>a+x.hours,0);return +(l.hours*f.h/t).toFixed(2)};
 S.crunch??=true; S.ck??={};
-const IMPv=id=>(typeof IMP!=="undefined"&&IMP[id])||2, SKIPv=id=>S.crunch&&typeof SUMONLY!=="undefined"&&SUMONLY[id];
+const IMPv=id=>S.impo?.[id]||(typeof IMP!=="undefined"&&IMP[id])||2, SKIPv=id=>S.crunch&&typeof SUMONLY!=="undefined"&&SUMONLY[id];
 const H=l=>{let h=H0(l);if(S.crunch){const i=IMPv(l.id);h=i===1?Math.min(h,.5):i===2?h*.7:h}return +h.toFixed(2)};
 const impB=id=>!S.crunch?"":IMPv(id)===3?'<span class="lv" style="background:#e5484d33;color:#ff8a8a">🔥 أساسي</span>':IMPv(id)===1?'<span class="lv">📄 ملخص بس</span>':"";
 const vidsOf=lid=>[...(LES[lid].yt||[]),...(S.vid[lid]||[])];
@@ -221,7 +221,7 @@ const V={
 home(){
   const all=SUBJECTS.flatMap(lessons), p=plan(0).out[0], nm=Object.keys(S.mist).length;
   let h=`<div class="card"><div class="mut">الإنجاز الكلي</div><div class="big">${pct(all)}%</div><div class="bar"><i style="width:${pct(all)}%;background:var(--acc)"></i></div>
-  ${nm?`<p class="warn" style="margin:10px 0 0">عندك ${nm} سؤال بدفتر الأخطاء — <a href="#" data-tab="mist">راجعها</a></p>`:""}</div>${focusCard()}<h2>🎬 كمّل من وين وقفت</h2><div class="card">${SUBJECTS.map(s=>{const n=nextUp(s);if(!n)return "";const L=LES[n.lid];return `<div class="task"><span class="dot" style="background:${s.color}"></span><span style="flex:1"><b>${s.name}</b>${s.teacher?` <span class="mut">· أ. ${s.teacher.split(" (")[0]}</span>`:""}<br>${esc(tOf(vidsOf(n.lid)[n.i],n.i))} <span class="mut">· م${L.lv} ${L.name}${wPct(n.id)?` · وصلت ${wPct(n.id)}%`:""}</span></span>${(S.ck[s.id]??=wCount(s),wCount(s)-S.ck[s.id]>=3)?`<button class="btn" style="background:#e5484d" data-ck="${s.id}">🎯 فحص سريع أول</button>`:""}<button class="btn" data-play="${n.lid}|${n.i}">▶ كمّل</button></div>`}).join("")}</div>${S.wt[today()]?`<p class="mut">🎬 حضرت اليوم ${Math.round(S.wt[today()]/60)} دقيقة فيديو</p>`:""}<h2>العدّ التنازلي</h2><div class="grid">`;
+  ${nm?`<p class="warn" style="margin:10px 0 0">عندك ${nm} سؤال بدفتر الأخطاء — <a href="#" data-tab="mist">راجعها</a></p>`:""}</div>${S.cl?`<div class="card" style="border-color:#f2a541"><b>📩 من Claude</b> <span class="mut">(${S.cl.d})</span><div style="white-space:pre-wrap;margin-top:6px">${esc(S.cl.msg)}</div></div>`:""}${focusCard()}<h2>🎬 كمّل من وين وقفت</h2><div class="card">${SUBJECTS.map(s=>{const n=nextUp(s);if(!n)return "";const L=LES[n.lid];return `<div class="task"><span class="dot" style="background:${s.color}"></span><span style="flex:1"><b>${s.name}</b>${s.teacher?` <span class="mut">· أ. ${s.teacher.split(" (")[0]}</span>`:""}<br>${esc(tOf(vidsOf(n.lid)[n.i],n.i))} <span class="mut">· م${L.lv} ${L.name}${wPct(n.id)?` · وصلت ${wPct(n.id)}%`:""}</span></span>${(S.ck[s.id]??=wCount(s),wCount(s)-S.ck[s.id]>=3)?`<button class="btn" style="background:#e5484d" data-ck="${s.id}">🎯 فحص سريع أول</button>`:""}<button class="btn" data-play="${n.lid}|${n.i}">▶ كمّل</button></div>`}).join("")}</div>${S.wt[today()]?`<p class="mut">🎬 حضرت اليوم ${Math.round(S.wt[today()]/60)} دقيقة فيديو</p>`:""}<h2>العدّ التنازلي</h2><div class="grid">`;
   SUBJECTS.forEach(s=>{const p=pct(lessons(s)),lv=lessons(s).filter(l=>passed(l.id)).length;h+=`<div class="card"><div style="color:${s.color};font-weight:600">${s.name}</div>
     <div class="big cd" data-d="${s.exam}">—</div><div class="mut">${s.exam.split("-").reverse().join("/")} · ${p}% منجز · مستوى ${lv}/${lessons(s).length}${s.sessionsSeed?" · حصة "+(S.sess[s.id]||0)+" عند أ. "+s.teacher:""}</div>
     <div class="bar"><i style="width:${p}%;background:${s.color}"></i></div></div>`});
@@ -357,10 +357,18 @@ async function askGem(silent){const box=silent?document.createElement("div"):doc
   const L=SUBJECTS.map(s=>`${s.name} (امتحانه ${s.exam}، باقي ${dLeft(s)} يوم${s.teacher?"، الأستاذ "+s.teacher:""})::\n`+lessons(s).map(l=>`- ${l.name}: ${ST[S.st[l.id]||0]}، أهمية ${IMPv(l.id)}/3، باقي ${(H(l)*(1-w(l.id))).toFixed(1)} ساعة${S.lq[l.id]!=null?"، اختباره "+Math.round(S.lq[l.id]*100)+"%":""}${Object.keys(S.mist).filter(k=>k.startsWith(l.id+"#")).length?"، أخطاء "+Object.keys(S.mist).filter(k=>k.startsWith(l.id+"#")).length:""}`).join("\n")).join("\n\n");
   const B7=plan(7).out.map(d=>"\n"+d.date.toISOString().slice(5,10)+": "+d.tasks.map(t=>t.s.name+" — "+t.t+(t.h?" "+(+t.h).toFixed(1)+"س":"")).join("، ")).join("");
   const prompt=`أنت مدرّس خصوصي ذكي لطالب توجيهي أردني علمي. اليوم ${today()}. وقته: ${S.hb} ساعة باليوم لحد ${CONFIG.shiftDate} وبعدها ${S.ha}. هو راسب بالرياضيات فهي أولويته: قبل ${CONFIG.mathFirstUntil} رياضيات بس، وبعدها كيمياء وأحياء بالمكثف. خطة البرنامج للأيام الجاية:${B7}. هاي حالته:\n${L}\n\nراجع خطة البرنامج: إذا في غلط أو إشي ناقص قوله. اعطيه بالعامية الأردنية وباختصار: 0) هل ماشي صح ولا متأخر، وبكم ساعة. 1) أهم 5 إشي يدرسهم هالأسبوع بالترتيب ولِيش. 2) شو يأجّل أو يكتفي بملخصه. 3) خطة يومية للـ 7 أيام الجاية بالساعات. 4) نصيحة وحدة من أخطائه. بدون مقدمات.`;
-  try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key="+encodeURIComponent(S.gkey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
-    const j=await r.json();const t=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||("خطأ: "+(j.error?.message||r.status));
-    if(j.candidates)S.gans={t,d:today()};save();box.innerHTML=`<h2>🤖 خطة Gemini</h2><div style="white-space:pre-wrap">${esc(t)}</div><button class="btn" id="qclose">تمام</button>`}
-  catch(e){box.innerHTML=`<p>ما قدرت أوصل لـ Gemini: ${esc(e.message)}</p><button class="btn" id="qclose">تمام</button>`}}
+  try{let j,r;S.gerr="";
+    for(const m of ["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest","gemini-1.5-flash"]){
+      r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=`+encodeURIComponent(S.gkey.trim()),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+      j=await r.json();if(j.candidates||!(r.status===404||r.status===400&&/model|not found|not supported/i.test(j.error?.message||"")))break}
+    let t=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("");
+    if(!t){const m=j.error?.message||String(r.status);S.gerr=m;
+      t="❌ "+(/API key not valid|API_KEY_INVALID/i.test(m)?"المفتاح غلط أو ناقص. ارجع على AI Studio وانسخه كامل (بيبلش بـ AIza) والصقه من جديد بالإعدادات.":
+        /location|region|country/i.test(m)?"Gemini مش متاح من بلدك بهالطريقة. احكي لـ Claude.":
+        /quota|exhausted|429|rate/i.test(m)||r.status===429?"خلصت الحصة المجانية لهلأ. جرّب بعد شوي.":
+        /permission|denied|403/i.test(m)||r.status===403?"المفتاح ما إله صلاحية. اعمل مفتاح جديد من AI Studio (Create API key in new project).":"صار خطأ.")+"\n\nتفاصيل للـ Claude: "+m}
+    else S.gans={t,d:today()};save();box.innerHTML=`<h2>🤖 خطة Gemini</h2><div style="white-space:pre-wrap">${esc(t)}</div><button class="btn" id="qclose">تمام</button>`}
+  catch(e){S.gerr=e.message;save();box.innerHTML=`<p>ما قدرت أوصل لـ Gemini (تأكد من النت): ${esc(e.message)}</p><button class="btn" id="qclose">تمام</button>`}}
 
 // ---------- 🧑‍🏫 فيديو اللوح (صوت + كتابة) ----------
 let bdA=null,bdR=0;
@@ -410,6 +418,17 @@ function ftStart(min){clearInterval(ftT);ftMin=min;ftEnd=Date.now()+min*6e4;let 
 function ftLog(m){if(m>0){(S.focus??={})[today()]=(S.focus[today()]||0)+m;save()}}
 function ftDone(){clearInterval(ftT);document.getElementById("ft")?.remove();render()}
 function ftBeep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.6)}catch(e){}}
+
+// ---------- 🤝 جسر Claude: Claude بيفتح الموقع مرة باليوم، بيقرأ التقرير ونصيحة Gemini، وبيطبّق التعديلات ----------
+window.claudeReport=()=>{const d7=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-k);return d.toLocaleDateString("en-CA")});
+  return {today:today(),hb:S.hb,ha:S.ha,crunch:S.crunch,streak:streak(),focus7:d7.map(d=>[d,S.focus?.[d]||0]),active7:d7.filter(d=>S.act?.[d]),
+    subjects:SUBJECTS.map(s=>({id:s.id,exam:s.exam,daysLeft:dLeft(s),pct:pct(lessons(s)),
+      lessons:lessons(s).map(l=>({id:l.id,n:l.name,st:S.st[l.id]||0,imp:IMPv(l.id),hLeft:+(H(l)*(1-w(l.id))).toFixed(1),quiz:S.lq[l.id]!=null?Math.round(S.lq[l.id]*100):null,board:!!S.bdw?.[l.id]}))})),
+    risk:risk().map(r=>({s:r.s.id,need:+r.need.toFixed(1),cap:r.cap})),plan7:plan(7).out.map(d=>({d:d.date.toLocaleDateString("en-CA"),t:d.tasks.map(t=>t.s.id+": "+t.t+" "+(+t.h||0).toFixed(1)+"س")})),
+    mistakes:Object.keys(S.mist).length,exams:Object.fromEntries(Object.entries(S.wz||{}).map(([k,v])=>[WIZ[k]?.name,Math.round(v*100)])),full:S.full,
+    gemini:S.gans||null,geminiError:S.gerr||null,hasKey:!!S.gkey,claudeMsg:S.cl||null}};
+window.claudeApply=o=>{if(o.msg)S.cl={d:today(),msg:String(o.msg).slice(0,1500)};if(o.imp)S.impo={...(S.impo||{}),...o.imp};
+  if(+o.hb>0)S.hb=+o.hb;if(+o.ha>0)S.ha=+o.ha;if(typeof o.crunch==="boolean")S.crunch=o.crunch;save();render();return "ok"};
 // ---------- الأحداث ----------
 const tog=n=>n&&(n.style.display=n.style.display==="none"?"block":"none");
 document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
